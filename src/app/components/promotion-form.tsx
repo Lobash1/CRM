@@ -8,6 +8,7 @@ import { createPromotion, getCompany } from '@/lib/api';
 import Button from '@/app/components/button';
 import InputField from '@/app/components/input-field';
 import LogoUploader from '@/app/components/logo-uploader';
+import {Promotion} from "@/lib/api";
 
 export type PromotionFieldValues = {
     title: string;
@@ -28,7 +29,6 @@ export interface PromotionFormProps {
 
 export default function PromotionForm({
                                           companyId,
-                                          onSubmit,
                                       }: PromotionFormProps) {
     const queryClient = useQueryClient();
 
@@ -55,16 +55,18 @@ export default function PromotionForm({
 
     const handleSubmit = async (values: PromotionFieldValues) => {
         if (!company) return;
-        await mutateAsync({
-            ...values,
+
+        const payload: Omit<Promotion, 'id'> = {
+            title: values.title,
+            description: values.description,
             discount: Number(values.discount) || 0,
             companyId: company.id,
             companyTitle: company.title,
-        });
+            // image: values.image ?? undefined,
 
-        if (onSubmit) {
-            onSubmit(values);
-        }
+        };
+
+        await mutateAsync(payload);
     };
 
     return (

@@ -45,6 +45,12 @@ export interface Company {
     avatar?: string;
 }
 
+// export interface PromotionFieldValues {
+//     title: string;
+//     description: string;
+//     discount: string;
+//     avatar?: string;
+// }
 
 
 
@@ -58,8 +64,8 @@ export interface Promotion {
     avatar?: string;
 }
 
-const PROJECT_TOKEN = process.env.NEXT_PUBLIC_PROJECT_TOKEN;
 
+const PROJECT_TOKEN = process.env.NEXT_PUBLIC_PROJECT_TOKEN;
 const buildUrl = (...paths: string[]) =>
     `https://${PROJECT_TOKEN}.mockapi.io/api/v1/${paths.join('/')}`;
 

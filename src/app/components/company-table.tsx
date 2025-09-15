@@ -5,7 +5,7 @@ import { useQuery } from '@tanstack/react-query';
 import {Company, getCompanies} from '@/lib/api';
 import CompanyRow from '@/app/components/company-row';
 
-export interface CompanyTableProps {}
+export type CompanyTableProps = object
 
 const headers = [
     'Category',
@@ -17,10 +17,10 @@ const headers = [
 ];
 
 export default function CompanyTable({}: CompanyTableProps) {
-    const { data } = useQuery({
+    const { data } = useQuery<Company[]>({
         queryKey: ['companies'],
         queryFn: () => getCompanies(),
-        staleTime: 10 * 1000,
+        staleTime: 10_1000,
     });
 
     return (
@@ -28,8 +28,8 @@ export default function CompanyTable({}: CompanyTableProps) {
             <table className="table-auto w-full border-separate border-spacing-y-2">
                 <thead>
                 <tr>
-                    {headers.map((header, i) => (
-                        <th key={i} className="pb-5 text-sm font-light text-gray-900">
+                    {headers.map((header) => (
+                        <th key={header} className="pb-5 text-sm font-light text-gray-900">
                             {header}
                         </th>
                     ))}
